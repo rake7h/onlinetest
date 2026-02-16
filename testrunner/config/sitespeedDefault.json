@@ -1,3 +1,14 @@
 {
-    
+    "browsertime": {
+        "viewPort": "1920x1080",
+        "xvfb": true,
+        "xvfbParams": {
+            "screen": "0 1920x1080x24"
+        },
+        "videoParams": {
+            "framerate": 60
+        },
+        "video": true
+    },
+    "visualMetrics": true
 }

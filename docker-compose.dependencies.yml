@@ -26,7 +26,11 @@ services:
       - ./server/database/setup/:/docker-entrypoint-initdb.d
       - postgres-data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB -h 127.0.0.1"]
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB -h 127.0.0.1",
+        ]
       interval: 5s
       timeout: 5s
       retries: 30
@@ -35,7 +39,7 @@ services:
     volumes:
       - minio-data:/data
     ports:
-      - "9000:9000"
+      - "9002:9000"
     environment:
       - MINIO_ROOT_USER=${MINIO_USER}
       - MINIO_ROOT_PASSWORD=${MINIO_PASSWORD}
@@ -44,7 +48,11 @@ services:
     networks:
       - skynet
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:9000/minio/health/ready > /dev/null"]
+      test:
+        [
+          "CMD-SHELL",
+          "curl -fsS http://127.0.0.1:9000/minio/health/ready > /dev/null",
+        ]
       interval: 5s
       timeout: 3s
       retries: 30

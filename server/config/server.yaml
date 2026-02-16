@@ -84,10 +84,18 @@ queue:
   removeOnComplete: 50
   removeOnFail: 50
 
-
 # The default sitspeed.io configuration file that will be merged to all tests.
 # defaultSitespeedioConfigFile:
 
 # If you don't setup a default sitespeed.io configuration, you can add
 # your sitespeed.io configuration directly in this block
 sitespeed.io:
+  browsertime:
+    viewPort: "1920x1080"
+    xvfb: true
+    xvfbParams:
+      screen: "0 1920x1080x24"
+    videoParams:
+      framerate: 60
+    video: true
+  visualMetrics: true

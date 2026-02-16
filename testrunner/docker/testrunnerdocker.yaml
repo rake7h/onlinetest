@@ -61,7 +61,7 @@ executable: "sitespeed.io"
 # baselinedir is the directory that is mapped where baseline data is stored
 docker:
   # container: "sitespeedio/sitespeed.io:39"
-  # extraparameters: "--cap-add=NET_ADMIN"
+  # extraparameters: "--cap-add=NET_ADMIN --shm-size=2g"
   #baselinedir: "$(pwd)"
 
 # The number of jobs to keep in the queue
@@ -70,3 +70,16 @@ docker:
 queue:
   removeOnComplete: 50
   removeOnFail: 50
+
+# Default sitespeed.io configuration for all tests
+# These settings enable full resolution video recording with Xvfb
+sitespeed.io:
+  browsertime:
+    viewPort: "1920x1080"
+    xvfb: true
+    xvfbParams:
+      screen: "0 1920x1080x24"
+    videoParams:
+      framerate: 60
+    video: true
+  visualMetrics: true

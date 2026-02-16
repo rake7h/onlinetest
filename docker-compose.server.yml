@@ -8,8 +8,10 @@ services:
       postgresql_server: ${POSTGRESQL_HOST}
       validTestDomains: ${VALID_TEST_DOMAINS}
     ports:
-      - "3000:3000"
+      - "3003:3000"
     restart: always
+    volumes:
+      - ./server/config/server.yaml:/usr/src/app/config/server.yaml:ro
     networks:
       - skynet
     depends_on:
@@ -22,10 +24,11 @@ services:
       mc:
         condition: service_completed_successfully
     healthcheck:
-      test: [
-              "CMD-SHELL",
-              "node -e \"fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""
-            ]
+      test:
+        [
+          "CMD-SHELL",
+          'node -e "fetch(''http://127.0.0.1:3000/'').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"',
+        ]
       interval: 5s
       timeout: 3s
       retries: 30
